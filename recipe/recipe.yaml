@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: wagtail-cache
+  version: "3.1.0"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://github.com/coderedcorp/wagtail-cache/archive/v${{ version }}.tar.gz
+  sha256: 1d041bb67bf93d653e597ff573c36c80f7d92afad2f62c91b6c2f9ee3e6e9bac
+
+build:
+  number: 1
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - wagtail >=3.0,<9.0
+
+tests:
+  - python:
+      imports:
+        - wagtailcache
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: A simple page cache for Wagtail based on the Django cache middleware.
+  license: BSD-3-Clause
+  license_file: LICENSE
+  homepage: https://github.com/coderedcorp/wagtail-cache
+
+extra:
+  recipe-maintainers:
+    - rxm7706
