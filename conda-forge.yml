@@ -7,5 +7,5 @@ github:
 bot:
   automerge: true
   check_solvable: true
-  inspection: hint-all
+  inspection: hint
   run_deps_from_wheel: true
